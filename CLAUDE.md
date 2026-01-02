@@ -1,4 +1,4 @@
-# Claude Code Rules
+﻿# Claude Code Rules
 
 This file is generated during init for the selected agent.
 
@@ -208,3 +208,25 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Features
+
+### 002-advanced-todo-features (Current Phase)
+
+**Status**: Plan Complete - Ready for `/sp.tasks`
+**Branch**: `002-advanced-todo-features`
+**Spec**: `specs/002-advanced-todo-features/spec.md`
+**Plan**: `specs/002-advanced-todo-features/plan.md`
+
+**Scope**: Add time-based intelligence to Phase I CLI todo
+- Due Dates: Optional, date+time, editable
+- Reminders: One per task, user-initiated triggers
+- Recurring Tasks: Daily/Weekly/Monthly, auto-generate on complete
+
+**Key Files**:
+- `src/models/task.py` - Extended with 6 new fields
+- `src/services/todo_service.py` - New CRUD + recurrence methods
+- `src/lib/time_utils.py` - Date parsing/calculation (create)
+- `src/cli/main.py` - New handlers for time operations
+
+**Constraint**: No background workers; reminders trigger on user interaction only
